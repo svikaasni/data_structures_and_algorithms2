@@ -463,3 +463,81 @@ Key Concepts
 Language
 
 Python 3
+
+
+---
+
+LeetCode 3947 – Maximum Number of Items From Sale II
+
+Problem
+
+Find the maximum number of items that can be obtained within a given budget, considering both purchased items and free items earned through divisibility-based offers.
+
+Approach: Greedy + Sorting + Frequency Array
+
+1. Frequency Counting: Count the occurrences of each factor using a frequency array.
+2. Divisibility Calculation: Calculate how many other item types can be unlocked by each factor using its multiples.
+3. Sorting: Sort all items by their prices in ascending order.
+4. Greedy Selection: Prioritize items that provide an additional free item and are cheaper than twice the minimum item price.
+5. Budget Utilization: Use the remaining budget to purchase the cheapest available item.
+
+Python Solution
+
+class Solution:
+    def maximumSaleItems(self, items: List[List[int]], budget: int) -> int:
+        n = len(items)
+
+        freq = [0] * (n + 1)
+
+        for factor, price in items:
+            freq[factor] += 1
+
+        gain = [0] * (n + 1)
+
+        for i in range(1, n + 1):
+            for j in range(i, n + 1, i):
+                gain[i] += freq[j]
+            gain[i] -= 1
+
+        min_price = min(price for factor, price in items)
+
+        items.sort(key=lambda x: x[1])
+
+        answer = 0
+
+        for factor, price in items:
+            if price >= 2 * min_price:
+                break
+
+            if gain[factor] <= 0:
+                continue
+
+            count = min(gain[factor], budget // price)
+
+            answer += 2 * count
+            budget -= count * price
+
+        answer += budget // min_price
+
+        return answer
+
+Complexity Analysis
+
+- Time Complexity: O(n log n)
+- Space Complexity: O(n)
+
+Key Concepts
+
+- Greedy Algorithm
+- Sorting
+- Frequency Array
+- Divisibility and Multiples
+- Budget Optimization
+
+Learning Outcome
+
+This problem demonstrates how greedy selection, frequency counting, and divisibility properties can be combined to optimize resource allocation under a budget constraint.
+
+Tags
+
+"LeetCode" "Python" "Greedy" "Sorting" "Frequency Array" "Number Theory" "Optimization"
