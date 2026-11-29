@@ -541,3 +541,115 @@ This problem demonstrates how greedy selection, frequency counting, and divisibi
 Tags
 
 "LeetCode" "Python" "Greedy" "Sorting" "Frequency Array" "Number Theory" "Optimization"
+
+
+---
+
+# LeetCode 2076 – Process Restricted Friend Requests
+
+## Problem
+Given `n` people, a list of friendship restrictions, and a list of friendship requests, determine whether each request can be accepted without violating any restrictions.
+
+Two people cannot belong to the same connected friendship group if they are restricted from becoming friends.
+
+Return a boolean array where:
+- `True` indicates the request is accepted.
+- `False` indicates the request is rejected.
+
+## Approach: Disjoint Set Union (DSU)
+
+Use the Union-Find data structure to maintain friendship groups.
+
+### Algorithm
+1. Initialize each person as their own parent.
+2. Implement `find()` with path compression to identify the representative of each group.
+3. Implement `union()` using rank to merge groups efficiently.
+4. Process each friendship request:
+   - Find the representatives of both people.
+   - If they already belong to the same group, accept the request.
+   - Otherwise, check every restriction.
+   - If accepting the request connects a restricted pair, reject it.
+   - Otherwise, merge both groups.
+5. Return the resulting boolean array.
+
+## Python Code
+
+```python
+class Solution:
+    def friendRequests(self, n, restrictions, requests):
+        parent = list(range(n))
+        rank = [0] * n
+
+        def find(x):
+            if parent[x] != x:
+                parent[x] = find(parent[x])
+            return parent[x]
+
+        def union(x, y):
+            px = find(x)
+            py = find(y)
+
+            if px == py:
+                return
+
+            if rank[px] < rank[py]:
+                parent[px] = py
+            elif rank[px] > rank[py]:
+                parent[py] = px
+            else:
+                parent[py] = px
+                rank[px] += 1
+
+        ans = []
+
+        for u, v in requests:
+            pu = find(u)
+            pv = find(v)
+
+            if pu == pv:
+                ans.append(True)
+                continue
+
+            valid = True
+
+            for x, y in restrictions:
+                px = find(x)
+                py = find(y)
+
+                if (pu == px and pv == py) or (pu == py and pv == px):
+                    valid = False
+                    break
+
+            ans.append(valid)
+
+            if valid:
+                union(pu, pv)
+
+        return ans
+```
+
+## Complexity Analysis
+
+- **Time Complexity:** O(N + Q × R × α(N))
+- **Space Complexity:** O(N)
+
+Where:
+- N = Number of people
+- Q = Number of friendship requests
+- R = Number of restrictions
+- α(N) = Inverse Ackermann function.
+
+## Key Concepts
+- Disjoint Set Union (DSU)
+- Union-Find
+- Path Compression
+- Union by Rank
+- Connected Components
+- Graph Connectivity
+
+## Key Takeaway
+DSU efficiently manages connected friendship groups. Before merging two groups, check whether the merge would violate any existing restriction.
+
+**LeetCode:** 2076 – Process Restricted Friend Requests  
+**Difficulty:** Hard  
+**Language:** Python 3
