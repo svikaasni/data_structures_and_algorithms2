@@ -653,3 +653,94 @@ DSU efficiently manages connected friendship groups. Before merging two groups, 
 **LeetCode:** 2076 – Process Restricted Friend Requests  
 **Difficulty:** Hard  
 **Language:** Python 3
+
+
+---
+
+# LeetCode 51 – N-Queens
+
+## Problem
+Given an integer `n`, place `n` queens on an `n × n` chessboard such that no two queens attack each other.
+
+Queens cannot share the same:
+- Row
+- Column
+- Diagonal
+
+Return all distinct valid board arrangements.
+
+## Approach: Backtracking
+
+Use backtracking to explore all possible queen placements while ensuring that every placement is valid.
+
+### Algorithm
+1. Initialize an empty `n × n` chessboard.
+2. Place queens row by row.
+3. Use sets to track occupied columns and diagonals.
+4. Check whether the current position is safe:
+   - Column: `col`
+   - Main diagonal: `row - col`
+   - Anti-diagonal: `row + col`
+5. If the position is valid, place the queen and recursively process the next row.
+6. Backtrack by removing the queen and updating the sets.
+7. When all `n` queens are placed, store the board configuration.
+
+## Python Code
+
+```python
+class Solution:
+    def solveNQueens(self, n: int) -> List[List[str]]:
+
+        result = []
+        board = [["."] * n for _ in range(n)]
+
+        cols = set()
+        diag1 = set()
+        diag2 = set()
+
+        def backtrack(row):
+
+            if row == n:
+                result.append(["".join(r) for r in board])
+                return
+
+            for col in range(n):
+
+                if col in cols or (row - col) in diag1 or (row + col) in diag2:
+                    continue
+
+                board[row][col] = "Q"
+                cols.add(col)
+                diag1.add(row - col)
+                diag2.add(row + col)
+
+                backtrack(row + 1)
+
+                board[row][col] = "."
+                cols.remove(col)
+                diag1.remove(row - col)
+                diag2.remove(row + col)
+
+        backtrack(0)
+
+        return result
+```
+
+## Complexity Analysis
+
+- **Time Complexity:** Approximately O(N! × N), including the cost of storing board configurations.
+- **Space Complexity:** O(N²) for the chessboard, excluding the output. Auxiliary space is O(N) for recursion and tracking sets.
+
+## Key Concepts
+- Backtracking
+- Recursion
+- Hash Sets
+- Diagonal Identification
+- Constraint Satisfaction
+
+## Key Takeaway
+Backtracking explores possible queen placements and reverses invalid choices to find all valid arrangements. Using sets makes checking columns and diagonals efficient.
+
+**LeetCode:** 51 – N-Queens  
+**Difficulty:** Hard  
+**Language:** Python 3
