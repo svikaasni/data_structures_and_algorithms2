@@ -744,3 +744,87 @@ Backtracking explores possible queen placements and reverses invalid choices to 
 **LeetCode:** 51 – N-Queens  
 **Difficulty:** Hard  
 **Language:** Python 3
+
+---
+
+# LeetCode 53 – Maximum Subarray
+
+## Problem
+Given an integer array `nums`, find the contiguous subarray with the largest sum and return its sum.
+
+A subarray must contain at least one element.
+
+## Approach: Kadane's Algorithm
+
+Use Kadane's Algorithm to find the maximum subarray sum efficiently.
+
+### Algorithm
+1. Initialize `current_sum` and `max_sum` with the first element.
+2. Traverse the array from the second element.
+3. At each position, decide whether to:
+   - Start a new subarray from the current element.
+   - Extend the existing subarray by adding the current element.
+4. Update `current_sum` with the maximum of these two choices.
+5. Update `max_sum` whenever a larger sum is found.
+6. Return `max_sum`.
+
+### Formula
+
+```python
+current_sum = max(nums[i], current_sum + nums[i])
+max_sum = max(max_sum, current_sum)
+```
+
+## Python Code
+
+```python
+class Solution:
+    def maxSubArray(self, nums: List[int]) -> int:
+
+        current_sum = nums[0]
+        max_sum = nums[0]
+
+        for i in range(1, len(nums)):
+
+            current_sum = max(nums[i], current_sum + nums[i])
+
+            max_sum = max(max_sum, current_sum)
+
+        return max_sum
+```
+
+## Example
+
+**Input:**
+```python
+nums = [-2,1,-3,4,-1,2,1,-5,4]
+```
+
+**Output:**
+```python
+6
+```
+
+**Explanation:**
+
+The contiguous subarray `[4, -1, 2, 1]` produces the maximum sum of `6`.
+
+## Complexity Analysis
+
+- **Time Complexity:** O(N) – The array is traversed only once.
+- **Space Complexity:** O(1) – Only two variables are used.
+
+## Key Concepts
+- Arrays
+- Dynamic Programming
+- Kadane's Algorithm
+- Greedy Approach
+- Maximum Subarray Sum
+
+## Key Takeaway
+Kadane's Algorithm efficiently finds the maximum contiguous subarray sum by deciding whether to extend the current subarray or start a new one.
+
+**LeetCode:** 53 – Maximum Subarray  
+**Difficulty:** Medium  
+**Language:** Python 3
+
