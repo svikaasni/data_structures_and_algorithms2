@@ -828,3 +828,114 @@ Kadane's Algorithm efficiently finds the maximum contiguous subarray sum by deci
 **Difficulty:** Medium  
 **Language:** Python 3
 
+
+---
+
+# LeetCode 54 – Spiral Matrix
+
+## Problem
+Given an `m × n` matrix, return all its elements in spiral order.
+
+The traversal follows four directions:
+1. Left to Right
+2. Top to Bottom
+3. Right to Left
+4. Bottom to Top
+
+Repeat the process until every element is visited.
+
+## Approach: Boundary Traversal
+
+Use four pointers to represent the boundaries of the matrix.
+
+### Algorithm
+1. Initialize four boundaries:
+   - `top = 0`
+   - `bottom = len(matrix) - 1`
+   - `left = 0`
+   - `right = len(matrix[0]) - 1`
+2. Traverse the top row from left to right and increment `top`.
+3. Traverse the right column from top to bottom and decrement `right`.
+4. If rows remain, traverse the bottom row from right to left and decrement `bottom`.
+5. If columns remain, traverse the left column from bottom to top and increment `left`.
+6. Repeat until all boundaries cross.
+7. Return the resulting list.
+
+## Python Code
+
+```python
+class Solution:
+    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:
+
+        result = []
+
+        top = 0
+        bottom = len(matrix) - 1
+        left = 0
+        right = len(matrix[0]) - 1
+
+        while top <= bottom and left <= right:
+
+            # Left to right
+            for i in range(left, right + 1):
+                result.append(matrix[top][i])
+            top += 1
+
+            # Top to bottom
+            for i in range(top, bottom + 1):
+                result.append(matrix[i][right])
+            right -= 1
+
+            # Right to left
+            if top <= bottom:
+                for i in range(right, left - 1, -1):
+                    result.append(matrix[bottom][i])
+                bottom -= 1
+
+            # Bottom to top
+            if left <= right:
+                for i in range(bottom, top - 1, -1):
+                    result.append(matrix[i][left])
+                left += 1
+
+        return result
+```
+
+## Example
+
+**Input:**
+```python
+matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+```
+
+**Output:**
+```python
+[1, 2, 3, 6, 9, 8, 7, 4, 5]
+```
+
+**Explanation:**
+
+The matrix is traversed layer by layer in clockwise spiral order.
+
+## Complexity Analysis
+
+- **Time Complexity:** O(M × N) – Every element is visited exactly once.
+- **Space Complexity:** O(1) auxiliary space, excluding the output list.
+
+## Key Concepts
+- 2D Arrays
+- Matrix Traversal
+- Boundary Manipulation
+- Simulation
+- Nested Loops
+
+## Key Takeaway
+Using four boundaries (`top`, `bottom`, `left`, `right`) allows efficient spiral traversal without revisiting elements. Boundary conditions prevent duplicate elements, especially for single-row and single-column matrices.
+
+**LeetCode:** 54 – Spiral Matrix  
+**Difficulty:** Medium  
+**Language:** Python 3
