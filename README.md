@@ -939,3 +939,96 @@ Using four boundaries (`top`, `bottom`, `left`, `right`) allows efficient spiral
 **LeetCode:** 54 – Spiral Matrix  
 **Difficulty:** Medium  
 **Language:** Python 3
+
+---
+
+
+LeetCode 1357 – Apply Discount Every n Orders
+
+Problem
+
+Design a Cashier class that calculates the total bill for customers and applies a discount to every nth customer.
+
+Approach: HashMap + Counter
+
+1. Create a dictionary to store product IDs and their corresponding prices.
+2. Initialize a customer counter to zero.
+3. Increment the counter whenever "getBill()" is called.
+4. Calculate the total bill by multiplying each product's price by its quantity.
+5. Check whether the customer count is divisible by "n".
+6. If divisible, apply the specified discount.
+7. Return the final bill.
+
+Python Code
+
+class Cashier:
+
+    def __init__(self, n, discount, products, prices):
+        self.n = n
+        self.discount = discount
+        self.count = 0
+
+        self.price_map = {}
+
+        for i in range(len(products)):
+            self.price_map[products[i]] = prices[i]
+
+    def getBill(self, product, amount):
+        self.count += 1
+
+        total = 0
+
+        for i in range(len(product)):
+            total += self.price_map[product[i]] * amount[i]
+
+        if self.count % self.n == 0:
+            total = total * (100 - self.discount) / 100
+
+        return total
+
+Example
+
+Input:
+
+cashier = Cashier(
+    3, 50,
+    [1, 2, 3, 4, 5, 6, 7],
+    [100, 200, 300, 400, 300, 200, 100]
+)
+
+print(cashier.getBill([1, 2], [1, 2]))
+print(cashier.getBill([3, 7], [1, 1]))
+print(cashier.getBill([1, 2], [1, 2]))
+
+Output:
+
+500.0
+400.0
+250.0
+
+Complexity Analysis
+
+Let:
+
+- P = Number of products.
+- M = Number of products purchased by a customer.
+
+Operation| Time Complexity
+Constructor| O(P)
+getBill()| O(M)
+Space Complexity| O(P)
+
+Key Concepts
+
+- Dictionary: Stores product IDs and prices for efficient lookup.
+- Counter: Tracks the number of customers.
+- Modulo Operator (%): Identifies every nth customer.
+- Discount Calculation: Calculates the bill after reducing the specified percentage.
+
+Key Takeaway
+
+This problem demonstrates how to combine a dictionary and a counter to implement a cashier system with periodic discounts.
+
+LeetCode: 1357
+Difficulty: Medium
+Topics: Design, Hash Table, Array
