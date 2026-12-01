@@ -1203,3 +1203,89 @@ Merge Sort is an efficient sorting algorithm that guarantees O(n log n) time com
 
 **LeetCode Difficulty:** Medium  
 **Problem Number:** 912
+
+
+---
+
+# LeetCode 75 – Sort Colors
+
+## Problem Statement
+Given an array `nums` containing only `0`, `1`, and `2`, sort the array in-place so that elements of the same value are adjacent in ascending order.
+
+- `0` represents Red.
+- `1` represents White.
+- `2` represents Blue.
+
+## Approach: Dutch National Flag Algorithm
+
+### Explanation
+The Dutch National Flag Algorithm uses three pointers to sort the array in a single traversal.
+
+1. **Low:** Maintains the position for `0`.
+2. **Mid:** Tracks the current element.
+3. **High:** Maintains the position for `2`.
+
+### Algorithm
+- If `nums[mid] == 0`, swap `nums[low]` and `nums[mid]`, then increment both pointers.
+- If `nums[mid] == 1`, increment `mid`.
+- If `nums[mid] == 2`, swap `nums[mid]` and `nums[high]`, then decrement `high`.
+- Continue until `mid > high`.
+
+### Python Code
+
+```python
+class Solution:
+    def sortColors(self, nums: List[int]) -> None:
+
+        low = 0
+        mid = 0
+        high = len(nums) - 1
+
+        while mid <= high:
+
+            if nums[mid] == 0:
+                nums[low], nums[mid] = nums[mid], nums[low]
+                low += 1
+                mid += 1
+
+            elif nums[mid] == 1:
+                mid += 1
+
+            else:
+                nums[mid], nums[high] = nums[high], nums[mid]
+                high -= 1
+```
+
+## Example
+
+**Input:**
+```python
+nums = [2, 0, 2, 1, 1, 0]
+```
+
+**Output:**
+```python
+[0, 0, 1, 1, 2, 2]
+```
+
+**Explanation:**
+
+The three-pointer technique groups all `0`s first, followed by `1`s and then `2`s, without using extra sorting space.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(n)` – The array is traversed only once.
+- **Space Complexity:** `O(1)` – Sorting is performed in-place using three pointers.
+
+## Concepts Used
+- Dutch National Flag Algorithm
+- Three Pointers
+- Array Manipulation
+- In-place Sorting
+- Swapping
+
+## Key Learning
+This problem demonstrates how three pointers can efficiently sort an array containing three distinct values in a single pass with constant extra space.
+
+**LeetCode Difficulty:** Medium  
+**Problem Number:** 75
