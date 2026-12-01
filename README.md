@@ -1120,3 +1120,86 @@ This problem demonstrates how binary search can efficiently find the nth number 
 
 **LeetCode Difficulty:** Hard  
 **Problem Number:** 1201
+
+
+---
+
+# LeetCode 912 – Sort an Array
+
+## Problem Statement
+Given an array of integers `nums`, sort the array in ascending order and return it.
+
+## Approach: Merge Sort
+
+### Explanation
+Merge Sort is a Divide and Conquer algorithm.
+
+1. **Divide:** Split the array into two halves.
+2. **Recursion:** Continue dividing each half until individual elements remain.
+3. **Merge:** Compare elements from both halves and merge them in sorted order.
+4. **Return:** Continue merging until the entire array is sorted.
+
+### Python Code
+
+```python
+class Solution:
+    def sortArray(self, nums: List[int]) -> List[int]:
+
+        if len(nums) <= 1:
+            return nums
+
+        mid = len(nums) // 2
+
+        left = self.sortArray(nums[:mid])
+        right = self.sortArray(nums[mid:])
+
+        result = []
+        i = j = 0
+
+        while i < len(left) and j < len(right):
+            if left[i] <= right[j]:
+                result.append(left[i])
+                i += 1
+            else:
+                result.append(right[j])
+                j += 1
+
+        result.extend(left[i:])
+        result.extend(right[j:])
+
+        return result
+```
+
+## Example
+
+**Input:**
+```python
+nums = [5, 2, 3, 1]
+```
+
+**Output:**
+```python
+[1, 2, 3, 5]
+```
+
+**Explanation:**
+
+The array is divided into smaller subarrays, individually sorted, and merged to produce the final sorted array.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(n log n)` – The array is divided into log n levels, with O(n) work at each level.
+- **Space Complexity:** `O(n)` – Additional space is required for temporary arrays during merging.
+
+## Concepts Used
+- Merge Sort
+- Divide and Conquer
+- Recursion
+- Two Pointers
+- Array Manipulation
+
+## Key Learning
+Merge Sort is an efficient sorting algorithm that guarantees O(n log n) time complexity in the best, average, and worst cases.
+
+**LeetCode Difficulty:** Medium  
+**Problem Number:** 912
