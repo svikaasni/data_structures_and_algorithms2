@@ -1289,3 +1289,89 @@ This problem demonstrates how three pointers can efficiently sort an array conta
 
 **LeetCode Difficulty:** Medium  
 **Problem Number:** 75
+
+
+---
+
+# LeetCode 167 – Two Sum II: Input Array Is Sorted
+
+## Problem Statement
+Given a 1-indexed array of integers `numbers` sorted in non-decreasing order and an integer `target`, find two numbers whose sum equals the target.
+
+Return the indices of the two numbers as `[index1, index2]` using 1-based indexing.
+
+## Approach: Two Pointers
+
+### Explanation
+The Two Pointers technique efficiently finds the required pair in a sorted array.
+
+1. Initialize `left` to the first index (`0`).
+2. Initialize `right` to the last index (`len(numbers) - 1`).
+3. Calculate the sum of the elements at both pointers.
+4. If the sum equals the target, return their 1-based indices.
+5. If the sum is smaller than the target, increment `left`.
+6. If the sum is greater than the target, decrement `right`.
+7. Continue until the pair is found.
+
+### Python Code
+
+```python
+class Solution:
+    def twoSum(self, numbers: List[int], target: int) -> List[int]:
+
+        left = 0
+        right = len(numbers) - 1
+
+        while left < right:
+
+            total = numbers[left] + numbers[right]
+
+            if total == target:
+                return [left + 1, right + 1]
+
+            elif total < target:
+                left += 1
+
+            else:
+                right -= 1
+
+        return []
+```
+
+## Example
+
+**Input:**
+```python
+numbers = [2, 7, 11, 15]
+target = 9
+```
+
+**Output:**
+```python
+[1, 2]
+```
+
+**Explanation:**
+
+The two numbers are `2` and `7`.
+
+Their sum is `2 + 7 = 9`, which equals the target.
+
+Their 1-based indices are `[1, 2]`.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(n)` – Each pointer moves through the array at most once.
+- **Space Complexity:** `O(1)` – Uses only two pointers and a few variables.
+
+## Concepts Used
+- Two Pointers
+- Sorted Arrays
+- Array Traversal
+- Index Manipulation
+
+## Key Learning
+A sorted array allows the Two Pointers technique to efficiently find a target pair without using nested loops or additional data structures.
+
+**LeetCode Difficulty:** Medium  
+**Problem Number:** 167
