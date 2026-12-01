@@ -1032,3 +1032,91 @@ This problem demonstrates how to combine a dictionary and a counter to implement
 LeetCode: 1357
 Difficulty: Medium
 Topics: Design, Hash Table, Array
+
+---
+
+# LeetCode 1201 – Ugly Number III
+
+## Problem Statement
+Given four integers `n`, `a`, `b`, and `c`, return the `n`th positive integer that is divisible by at least one of `a`, `b`, or `c`.
+
+## Approach: Binary Search + LCM + Inclusion-Exclusion Principle
+
+### Explanation
+1. **LCM Calculation:** Calculate the LCM of every pair of divisors and all three divisors to avoid duplicate counting.
+2. **Counting Function:** Use the Inclusion-Exclusion Principle to count how many numbers up to `mid` are divisible by at least one of `a`, `b`, or `c`.
+3. **Binary Search:** Search for the smallest number whose ugly number count is greater than or equal to `n`.
+4. **Return Result:** The smallest valid number is the required nth ugly number.
+
+### Python Code
+
+```python
+import math
+
+class Solution:
+    def nthUglyNumber(self, n: int, a: int, b: int, c: int) -> int:
+
+        def lcm(x, y):
+            return x // math.gcd(x, y) * y
+
+        ab = lcm(a, b)
+        bc = lcm(b, c)
+        ac = lcm(a, c)
+        abc = lcm(ab, c)
+
+        def count(x):
+            return (x // a + x // b + x // c
+                    - x // ab - x // bc - x // ac
+                    + x // abc)
+
+        left, right = 1, 2 * 10**9
+
+        while left < right:
+            mid = (left + right) // 2
+
+            if count(mid) >= n:
+                right = mid
+            else:
+                left = mid + 1
+
+        return left
+```
+
+## Example
+
+**Input:**
+```python
+n = 3
+a = 2
+b = 3
+c = 5
+```
+
+**Output:**
+```python
+4
+```
+
+**Explanation:**
+
+The ugly numbers are `2, 3, 4, 5, 6, 8, 9, 10...`
+
+The third ugly number is `4`.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(log(2 × 10⁹))` – Binary search with constant-time counting.
+- **Space Complexity:** `O(1)` – Uses a constant amount of extra space.
+
+## Concepts Used
+- Binary Search on Answer
+- Greatest Common Divisor (GCD)
+- Least Common Multiple (LCM)
+- Inclusion-Exclusion Principle
+- Mathematical Counting
+
+## Key Learning
+This problem demonstrates how binary search can efficiently find the nth number satisfying a divisibility condition without generating all valid numbers individually.
+
+**LeetCode Difficulty:** Hard  
+**Problem Number:** 1201
