@@ -1375,3 +1375,147 @@ A sorted array allows the Two Pointers technique to efficiently find a target pa
 
 **LeetCode Difficulty:** Medium  
 **Problem Number:** 167
+
+---
+
+# LeetCode 1203 – Sort Items by Groups Respecting Dependencies
+
+## Problem
+Given `n` items belonging to `m` groups and a list of dependencies (`beforeItems`), arrange all items such that:
+
+1. Items belonging to the same group are placed consecutively.
+2. Every item appears after all its prerequisite items.
+3. If no valid ordering exists, return an empty list.
+
+Items with group ID `-1` must be assigned unique groups.
+
+## Approach: Topological Sorting (Kahn's Algorithm)
+
+The problem is solved using two separate directed graphs:
+
+### 1. Item Dependency Graph
+- Represents dependencies between items belonging to the same group.
+- Uses item-level indegree to determine the processing order.
+
+### 2. Group Dependency Graph
+- Represents dependencies between different groups.
+- Uses group-level indegree to determine the group ordering.
+
+### Algorithm
+1. Assign a unique group ID to every ungrouped item (`-1`).
+2. Construct the item dependency graph and group dependency graph.
+3. Calculate the indegree of every item and group.
+4. Apply Kahn's BFS-based topological sorting to the group graph.
+5. Apply topological sorting to the item graph.
+6. If either graph contains a cycle, return an empty list.
+7. Group the sorted items by their group IDs.
+8. Combine the items according to the sorted group order.
+9. Return the final ordering.
+
+## Python Solution
+
+```python
+from collections import defaultdict, deque
+
+class Solution:
+    def sortItems(self, n, m, group, beforeItems):
+
+        for i in range(n):
+            if group[i] == -1:
+                group[i] = m
+                m += 1
+
+        item_graph = defaultdict(list)
+        group_graph = defaultdict(list)
+
+        item_indegree = [0] * n
+        group_indegree = [0] * m
+
+        for i in range(n):
+            for prev in beforeItems[i]:
+
+                if group[prev] == group[i]:
+                    item_graph[prev].append(i)
+                    item_indegree[i] += 1
+
+                else:
+                    group_graph[group[prev]].append(group[i])
+                    group_indegree[group[i]] += 1
+
+        def topo_sort(graph, indegree, size):
+            queue = deque()
+
+            for i in range(size):
+                if indegree[i] == 0:
+                    queue.append(i)
+
+            result = []
+
+            while queue:
+                node = queue.popleft()
+                result.append(node)
+
+                for neighbor in graph[node]:
+                    indegree[neighbor] -= 1
+
+                    if indegree[neighbor] == 0:
+                        queue.append(neighbor)
+
+            return result if len(result) == size else []
+
+        sorted_groups = topo_sort(
+            group_graph, group_indegree, m
+        )
+
+        if not sorted_groups:
+            return []
+
+        sorted_items = topo_sort(
+            item_graph, item_indegree, n
+        )
+
+        if not sorted_items:
+            return []
+
+        group_items = defaultdict(list)
+
+        for item in sorted_items:
+            group_items[group[item]].append(item)
+
+        result = []
+
+        for g in sorted_groups:
+            result.extend(group_items[g])
+
+        return result
+```
+
+## Complexity Analysis
+
+Let:
+- `N` = Number of items
+- `M` = Total number of groups after assigning new groups
+- `E` = Number of dependencies
+
+| Complexity | Value |
+|---|---|
+| Time Complexity | O(N + M + E) |
+| Space Complexity | O(N + M + E) |
+
+## Concepts Learned
+- Graph Representation
+- Directed Acyclic Graph (DAG)
+- Topological Sorting
+- Kahn's Algorithm
+- BFS Traversal
+- Indegree Calculation
+- Dependency Management
+- Cycle Detection
+- HashMap and Adjacency Lists
+
+## Key Takeaway
+This problem demonstrates how to use **two-level topological sorting** to satisfy both group-level and item-level dependencies while maintaining consecutive group ordering.
+
+**LeetCode Difficulty:** Hard  
+**Problem Number:** 1203  
+**Language:** Python
