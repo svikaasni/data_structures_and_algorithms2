@@ -1519,3 +1519,65 @@ This problem demonstrates how to use **two-level topological sorting** to satisf
 **LeetCode Difficulty:** Hard  
 **Problem Number:** 1203  
 **Language:** Python
+
+---
+
+LeetCode 3884 – First Matching Character From Both Ends
+
+Problem
+
+Given a string "s", find the smallest index "i" such that the character at index "i" matches the character at index "n - i - 1", where "n" is the length of the string.
+
+Return the index if a match exists; otherwise, return "-1".
+
+Approach: Two Pointers
+
+1. Calculate the length of the string using "len(s)".
+2. Iterate through the first half of the string.
+3. Compare "s[i]" with "s[n - i - 1]".
+4. If both characters match, return "i".
+5. If no matching characters are found, return "-1".
+
+Python Solution
+
+class Solution:
+    def firstMatchingIndex(self, s: str) -> int:
+        n = len(s)
+
+        for i in range((n + 1) // 2):
+            if s[i] == s[n - i - 1]:
+                return i
+
+        return -1
+
+Example
+
+Input:
+
+s = "abcacbd"
+
+Output:
+
+1
+
+Explanation:
+
+- Index 0: "a != d"
+- Index 1: "b == b"
+- Therefore, return "1".
+
+Complexity Analysis
+
+- Time Complexity: O(n) – At most half of the string is traversed.
+- Space Complexity: O(1) – Only constant extra space is used.
+
+Key Concepts
+
+- String Manipulation
+- Two Pointers
+- Indexing
+- Character Comparison
+
+Tags
+
+"String" "Two Pointers" "Easy"
